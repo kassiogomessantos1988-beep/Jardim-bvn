@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema Pastoral Completo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+}
+
+/* MENU */
+
+.menu{
+    width:100%;
+    background:#111827;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:#22c55e;
+}
+
+.menu-links{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.menu-links button{
+    background:transparent;
+    border:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.menu-links button:hover{
+    background:#22c55e;
+}
+
+/* CONTAINER */
+
+.container{
+    padding:25px;
+}
+
+/* DASHBOARD */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    font-size:40px;
+    color:#22c55e;
+}
+
+.card p{
+    margin-top:10px;
+    color:#cbd5e1;
+}
+
+/* SEÇÕES */
+
+.secao{
+    display:none;
+    animation:fade 0.3s;
+}
+
+.ativa{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* FORMULÁRIOS */
+
+.box{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.box h2{
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+@media(max-width:768px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+input,select,textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#334155;
+    color:white;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+button.salvar{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#22c55e;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* LISTAS */
+
+.lista-item{
+    background:#334155;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:15px;
+}
+
+.lista-item h3{
+    color:#22c55e;
+    margin-bottom:10px;
+}
+
+.lista-item p{
+    margin:5px 0;
+    color:#e2e8f0;
+}
+
+.acoes{
+    margin-top:15px;
+    display:flex;
+    gap:10px;
+}
+
+.acoes button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+}
+
+.editar{
+    background:#f59e0b;
+}
+
+.excluir{
+    background:#ef4444;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<div class="menu">
+
+    <div class="logo">
+        Sistema Pastoral
+    </div>
+
+    <div class="menu-links">
+        <button onclick="mostrar('dashboard')">Dashboard</button>
+        <button onclick="mostrar('membros')">Membros</button>
+        <button onclick="mostrar('cultos')">Cultos</button>
+        <button onclick="mostrar('visitas')">Visitas</button>
+    </div>
+
+</div>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="secao ativa">
+
+    <div class="cards">
+
+        <div class="card">
+            <h2 id="totalMembros">0</h2>
+            <p>Total de membros</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalBatizados">0</h2>
+            <p>Batizados</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalCultos">0</h2>
+            <p>Registros de cultos</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalVisitas">0</h2>
+            <p>Visitas realizadas</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MEMBROS -->
+
+<div id="membros" class="secao">
+
+    <div class="box">
+
+        <h2>Cadastro de Membros</h2>
+
+        <div class="grid">
+
+            <input type="text" id="nome" placeholder="Nome completo">
+
+            <input type="text" id="endereco" placeholder="Endereço">
+
+            <input type="date" id="nascimento">
+
+            <input type="text" id="contato" placeholder="Contato">
+
+            <input type="date" id="batismo">
+
+            <select id="estadoCivil">
+                <option>Solteiro</option>
+                <option>Casado</option>
+                <option>Divorciado</option>
+                <option>Viúvo</option>
+            </select>
+
+            <select id="filhos">
+                <option>Não tem filhos</option>
+                <option>Tem filhos</option>
+            </select>
+
+            <input type="text" id="ministerio" placeholder="Ministério">
+
+        </div>
+
+        <textarea id="observacoes" placeholder="Observações"></textarea>
+
+        <button class="salvar" onclick="salvarMembro()">
+            Salvar Membro
+        </button>
+
+    </div>
+
+    <div id="listaMembros"></div>
+
+</div>
+
+<!-- CULTOS -->
+
+<div id="cultos" class="secao">
+
+    <div class="box">
+
+        <h2>Controle de Cultos</h2>
+
+        <div class="grid">
+
+            <input type="date" id="dataCulto">
+
+            <select id="tipoCulto">
+                <option>Domingo</option>
+                <option>Quinta</option>
+                <option>Célula</option>
+                <option>Vigília</option>
+            </select>
+
+            <input type="number" id="quantidadePessoas" placeholder="Quantidade de pessoas">
+
+        </div>
+
+        <button class="salvar" onclick="salvarCulto()">
+            Salvar Culto
+        </button>
+
+    </div>
+
+    <div id="listaCultos"></div>
+
+</div>
+
+<!-- VISITAS -->
+
+<div id="visitas" class="secao">
+
+    <div class="box">
+
+        <h2>Controle de Visitas Pastorais</h2>
+
+        <div class="grid">
+
+            <input type="text" id="visitado" placeholder="Nome visitado">
+
+            <input type="date" id="dataVisita">
+
+        </div>
+
+        <textarea id="relatorioVisita" placeholder="Relatório da visita"></textarea>
+
+        <button class="salvar" onclick="salvarVisita()">
+            Salvar Visita
+        </button>
+
+    </div>
+
+    <div id="listaVisitas"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* MENU */
+
+function mostrar(secao){
+
+    document.querySelectorAll('.secao').forEach(item=>{
+        item.classList.remove('ativa');
+    });
+
+    document.getElementById(secao).classList.add('ativa');
+}
+
+/* STORAGE */
+
+let membros = JSON.parse(localStorage.getItem('membros')) || [];
+let cultos = JSON.parse(localStorage.getItem('cultos')) || [];
+let visitas = JSON.parse(localStorage.getItem('visitas')) || [];
+
+/* MEMBROS */
+
+function salvarMembro(){
+
+    const membro = {
+        id:Date.now(),
+        nome:nome.value,
+        endereco:endereco.value,
+        nascimento:nascimento.value,
+        contato:contato.value,
+        batismo:batismo.value,
+        estadoCivil:estadoCivil.value,
+        filhos:filhos.value,
+        ministerio:ministerio.value,
+        observacoes:observacoes.value
+    };
+
+    membros.push(membro);
+
+    localStorage.setItem('membros',JSON.stringify(membros));
+
+    renderMembros();
+    atualizarDashboard();
+
+    alert('Membro salvo com sucesso');
+
+    limparMembro();
+}
+
+function renderMembros(){
+
+    listaMembros.innerHTML='';
+
+    membros.slice().reverse().forEach(m=>{
+
+        listaMembros.innerHTML += `
+        
+        <div class="lista-item">
+
+            <h3>${m.nome}</h3>
+
+            <p><strong>Contato:</strong> ${m.contato}</p>
+
+            <p><strong>Endereço:</strong> ${m.endereco}</p>
+
+            <p><strong>Estado Civil:</strong> ${m.estadoCivil}</p>
+
+            <p><strong>Ministério:</strong> ${m.ministerio}</p>
+
+            <p><strong>Filhos:</strong> ${m.filhos}</p>
+
+            <div class="acoes">
+
+                <button class="editar" onclick="editarMembro(${m.id})">
+                    Editar
+                </button>
+
+                <button class="excluir" onclick="excluirMembro(${m.id})">
+                    Excluir
+                </button>
+
+            </div>
+
+        </div>
+        
+        `;
+    });
+}
+
+function excluirMembro(id){
+
+    membros = membros.filter(m=>m.id !== id);
+
+    localStorage.setItem('membros',JSON.stringify(membros));
+
+    renderMembros();
+    atualizarDashboard();
+}
+
+function editarMembro(id){
+
+    const m = membros.find(item=>item.id===id);
+
+    nome.value = m.nome;
+    endereco.value = m.endereco;
+    nascimento.value = m.nascimento;
+    contato.value = m.contato;
+    batismo.value = m.batismo;
+    estadoCivil.value = m.estadoCivil;
+    filhos.value = m.filhos;
+    ministerio.value = m.ministerio;
+    observacoes.value = m.observacoes;
+
+    excluirMembro(id);
+
+    mostrar('membros');
+}
+
+function limparMembro(){
+
+    nome.value='';
+    endereco.value='';
+    nascimento.value='';
+    contato.value='';
+    batismo.value='';
+    ministerio.value='';
+    observacoes.value='';
+}
+
+/* CULTOS */
+
+function salvarCulto(){
+
+    const culto = {
+        data:dataCulto.value,
+        tipo:tipoCulto.value,
+        quantidade:quantidadePessoas.value
+    };
+
+    cultos.push(culto);
+
+    localStorage.setItem('cultos',JSON.stringify(cultos));
+
+    renderCultos();
+    atualizarDashboard();
+
+    quantidadePessoas.value='';
+}
+
+function renderCultos(){
+
+    listaCultos.innerHTML='';
+
+    cultos.slice().reverse().forEach(c=>{
+
+        listaCultos.innerHTML += `
+
+        <div class="lista-item">
+
+            <h3>${c.tipo}</h3>
+
+            <p><strong>Data:</strong> ${c.data}</p>
+
+            <p><strong>Pessoas:</strong> ${c.quantidade}</p>
+
+        </div>
+
+        `;
+    });
+}
+
+/* VISITAS */
+
+function salvarVisita(){
+
+    const visita = {
+        nome:visitado.value,
+        data:dataVisita.value,
+        relatorio:relatorioVisita.value
+    };
+
+    visitas.push(visita);
+
+    localStorage.setItem('visitas',JSON.stringify(visitas));
+
+    renderVisitas();
+    atualizarDashboard();
+
+    visitado.value='';
+    relatorioVisita.value='';
+}
+
+function renderVisitas(){
+
+    listaVisitas.innerHTML='';
+
+    visitas.slice().reverse().forEach(v=>{
+
+        listaVisitas.innerHTML += `
+
+        <div class="lista-item">
+
+            <h3>${v.nome}</h3>
+
+            <p><strong>Data:</strong> ${v.data}</p>
+
+            <p>${v.relatorio}</p>
+
+        </div>
+
+        `;
+    });
+}
+
+/* DASHBOARD */
+
+function atualizarDashboard(){
+
+    totalMembros.innerText = membros.length;
+
+    totalBatizados.innerText = membros.filter(
+        m=>m.batismo !== ''
+    ).length;
+
+    totalCultos.innerText = cultos.length;
+
+    totalVisitas.innerText = visitas.length;
+}
+
+/* INICIAR */
+
+renderMembros();
+renderCultos();
+renderVisitas();
+atualizarDashboard();
+
+</script>
+
+</body>
+</html><!-- COLE ISSO DENTRO DO <head> -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* FUNDO */
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:
+    linear-gradient(135deg,#020617,#0f172a,#1e293b);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* MENU MODERNO */
+
+.menu{
+    position:fixed;
+    left:0;
+    top:0;
+    width:260px;
+    height:100%;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,0.08);
+    padding:25px;
+    z-index:999;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#22c55e;
+    margin-bottom:40px;
+}
+
+.menu-links{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.menu-links button{
+    background:rgba(255,255,255,0.05);
+    border:none;
+    color:white;
+    padding:16px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:0.3s;
+    text-align:left;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.menu-links button:hover{
+    background:#22c55e;
+    transform:translateX(6px);
+}
+
+/* CONTAINER */
+
+.container{
+    margin-left:280px;
+    padding:30px;
+}
+
+/* DASHBOARD */
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    padding:30px;
+    position:relative;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:160px;
+    height:160px;
+    background:rgba(34,197,94,0.15);
+    border-radius:50%;
+    top:-60px;
+    right:-60px;
+}
+
+.card h2{
+    font-size:45px;
+    color:#22c55e;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+/* BOXES */
+
+.box{
+    background:rgba(255,255,255,0.05);
+    border-radius:30px;
+    padding:30px;
+    margin-bottom:30px;
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* INPUTS */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+@media(max-width:768px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .menu{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .container{
+        margin-left:0;
+    }
+
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    outline:none;
+    margin-bottom:15px;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border:1px solid #22c55e;
+    transform:scale(1.01);
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+/* BOTÕES */
+
+.salvar{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:
+    linear-gradient(135deg,#22c55e,#16a34a);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.salvar:hover{
+    transform:scale(1.02);
+}
+
+/* LISTAS */
+
+.lista-item{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:25px;
+    padding:25px;
+    margin-bottom:20px;
+    transition:0.3s;
+}
+
+.lista-item:hover{
+    transform:translateY(-5px);
+}
+
+.lista-item h3{
+    color:#22c55e;
+    margin-bottom:15px;
+}
+
+.lista-item p{
+    color:#e2e8f0;
+    margin:8px 0;
+}
+
+/* AÇÕES */
+
+.acoes{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+}
+
+.acoes button{
+    flex:1;
+    border:none;
+    padding:12px;
+    border-radius:14px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+}
+
+.editar{
+    background:#f59e0b;
+}
+
+.excluir{
+    background:#ef4444;
+}
+
+/* GRÁFICO */
+
+.grafico{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:30px;
+    margin-bottom:30px;
+}
+
+</style>
+
+<!-- MENU MODERNO -->
+
+<div class="menu">
+
+    <div class="logo">
+        <i class="fa-solid fa-church"></i>
+        Igreja
+    </div>
+
+    <div class="menu-links">
+
+        <button onclick="mostrar('dashboard')">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </button>
+
+        <button onclick="mostrar('membros')">
+            <i class="fa-solid fa-users"></i>
+            Membros
+        </button>
+
+        <button onclick="mostrar('cultos')">
+            <i class="fa-solid fa-people-group"></i>
+            Cultos
+        </button>
+
+        <button onclick="mostrar('visitas')">
+            <i class="fa-solid fa-house"></i>
+            Visitas
+        </button>
+
+    </div>
+
+</div>
+
+<!-- GRÁFICO -->
+
+<div class="grafico">
+
+    <canvas id="graficoCultos"></canvas>
+
+</div>
+
+<script>
+
+/* NOTIFICAÇÃO MODERNA */
+
+function notificar(texto){
+
+    const div = document.createElement('div');
+
+    div.innerText = texto;
+
+    div.style.position='fixed';
+    div.style.bottom='20px';
+    div.style.right='20px';
+    div.style.background='#22c55e';
+    div.style.padding='15px 25px';
+    div.style.borderRadius='15px';
+    div.style.color='white';
+    div.style.zIndex='9999';
+    div.style.boxShadow='0 10px 20px rgba(0,0,0,0.3)';
+
+    document.body.appendChild(div);
+
+    setTimeout(()=>{
+        div.remove();
+    },3000);
+
+}
+
+/* SUBSTITUA ALERT() POR ISSO */
+
+notificar('Membro salvo com sucesso');
+
+/* GRÁFICO */
+
+const ctx = document.getElementById('graficoCultos');
+
+new Chart(ctx, {
+
+    type:'bar',
+
+    data:{
+        labels:['Domingo','Quinta','Célula','Vigília'],
+
+        datasets:[{
+            label:'Quantidade de pessoas',
+            data:[120,85,40,65],
+            borderWidth:1
+        }]
+    },
+
+    options:{
+        responsive:true
+    }
+
+});
+
+</script>
